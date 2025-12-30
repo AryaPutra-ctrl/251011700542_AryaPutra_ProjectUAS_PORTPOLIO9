@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins',sans-serif;
+            transition:.25s cubic-bezier(.4,0,.2,1);
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        :root{
+            --bg: linear-gradient(135deg,#f9fafb,#eef2f7);
+            --card:#ffffff;
+            --text:#1f2933;
+            --muted:#6b7280;
+            --primary:#2563eb;
+            --shadow:rgba(0,0,0,.08);
+            --divider: #d1d5db; /* abu-abu lebih tegas untuk light mode */
+        }
+
+        body.dark{
+            --bg: linear-gradient(135deg,#0f172a,#020617);
+            --card:#020617;
+            --text:#e5e7eb;
+            --muted:#9ca3af;
+            --primary:#60a5fa;
+            --shadow:rgba(255,255,255,.06);
+            --divider: #334155; /* divider gelap tapi halus di dark mode */
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            padding-top: 45px;
+            padding-bottom: 170px;
+        }
+
+      /* ===== APPLE STYLE BOTTOM NAV ===== */
+        .bottom-nav{
+            background: var(--nav);
+            box-shadow:0 -6px 20px var(--shadow);
+            display:flex;
+            justify-content:space-around;
+            padding:14px 0 10px;
+            z-index:100;
+            border-top-left-radius:18px;
+            border-top-right-radius:18px;
+        }
+
+        .bottom-nav a{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            color:#9ca3af;
+            text-decoration:none;
+            transition:.3s;
+        }
+
+        .bottom-nav a:hover,
+        .bottom-nav a.active{
+            color:#2563eb;
+            transform:translateY(-2px);
+        }
+
+       /* ===== APPLE STYLE FLOATING NAV ===== */
+        .bottom-nav{
+            position:fixed;
+            bottom:18px;
+            left:50%;
+            transform:translateX(-50%);
+            width:94%;
+            max-width:620px;
+            background:rgba(255,255,255,.75);
+            backdrop-filter:blur(18px);
+            border-radius:26px;
+            box-shadow:0 20px 40px rgba(0,0,0,.2);
+            display:flex;
+            justify-content:space-around;
+            padding:12px 6px;
+            z-index:100;
+        }
+
+        body.dark .bottom-nav{
+            background:rgba(2,6,23,.75);
+        }
+
+        .bottom-nav a{
+            flex:1;
+            text-align:center;
+            text-decoration:none;
+            color:var(--muted);
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            padding:10px 0;
+        }
+
+        .bottom-nav svg{
+            width:26px;
+            height:26px;
+            stroke:currentColor;
+            fill:none;
+            stroke-width:1.7;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+            transition:.2s ease;
+        }
+
+        .bottom-nav span{
+            font-size:10.5px;
+            font-weight:500;
+            letter-spacing:.4px;
+        }
+
+        .bottom-nav a.active{
+            color:var(--primary);
+        }
+
+        .bottom-nav a.active svg{
+            stroke-width:2.2;
+            transform:translateY(-2px);
+        }
+
+        /* ===== ICON NIMBUL SAAT DITEKAN ===== */
+        .bottom-nav a:active svg{
+            transform:translateY(-3px) scale(1.15);
+            filter:drop-shadow(0 6px 12px var(--shadow));
+        }
+
+        .separator {
+           display: none;
+        }
+        
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .profile-card {
+            flex: 1;
+            min-width: 300px;
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            overflow: hidden;
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .profile-image {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid #f0f5ff;
+            margin: 0 auto 20px;
+            display: block;
+        }
+        
+        .profile-name {
+            font-size: 1.2rem;
+            color: #2575fc;
+            margin-bottom: 5px;
+        }
+        
+        .profile-title {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 20px;
+        }
+        
+        .profile-bio {
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        /* Spacing antar section */
+        .profile-details .section-title{
+            margin-top: 28px;
+        }
+
+        /* Hilangkan jarak atas berlebih pada judul pertama */
+        .profile-details .section-title:first-of-type{
+            margin-top: 0;
+        }
+
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-link {
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            width:52px;
+            height:52px;
+            border-radius:14px;
+
+            background:rgba(37,99,235,.08); /* soft biru di light */
+            box-shadow:0 6px 14px rgba(0,0,0,.12);
+
+            text-decoration:none;
+            transition:.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-4px) scale(1.05);
+            box-shadow: 0 12px 28px rgba(0,0,0,.2);
+        }
+
+        /* ===== SOCIAL-LINK AUTO DARK MODE ===== */
+        .social-link img{
+            transition: filter .3s ease, transform .3s ease;
+        }
+
+        /* Saat dark mode → icon jadi putih */
+        body.dark .social-link img{
+            filter: invert(1) brightness(1.2);
+        }
+        
+        .profile-details {
+            flex: 2;
+            min-width: 300px;
+            background: var(--card);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            padding: 30px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            color: #2575fc;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--divider);
+            box-shadow: 0 1px 0 rgba(0,0,0,.03);
+        }
+
+        /* Text tentang saya */
+        .about-text{
+            margin: 14px 0 30px;
+            color: #666;
+            line-height: 1.9;
+            font-size: 0.95rem;
+        }
+        
+        /* Hobi */
+        .skills-container{
+            margin-top: 14px;
+            margin-bottom: 20px;
+        }
+        
+        .skill {
+            background: #f0f5ff;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: #2575fc;
+        }
+        
+        .experience-item {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #f0f5ff;
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+        
+        .experience-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        
+        .experience-date {
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Pendidikan */
+        .education-item{
+            margin-bottom: 22px;
+        }
+
+        .education-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .education-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .website-link {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .website-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .nav-menu a {
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== APPLE STYLE NAVIGATION ===== -->
+    <nav class="bottom-nav">
+
+    <!-- HOME -->
+    <a href="index.html">
+        <svg viewBox="0 0 24 24">
+        <path d="M4 11.5L12 5l8 6.5"/>
+        <path d="M6 10.5V19h4v-4h4v4h4v-8.5"/>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <!-- PROFILE -->
+    <a href="profile.html" class="active">
+        <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5"/>
+        <path d="M5 20c0-3.8 3.8-6 7-6s7 2.2 7 6"/>
+        </svg>
+        <span>Profile</span>
+    </a>
+
+    <!-- KARYA -->
+    <a href="karya.html">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="7" width="16" height="12" rx="4"/>
+        <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span>Project</span>
+    </a>
+
+    <!-- MEDIA -->
+    <a href="media.html">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="14" rx="4"/>
+        <circle cx="9" cy="10" r="1.8"/>
+        <path d="M20 15l-4-4-5 5"/>
+        </svg>
+        <span>Media</span>
+    </a>
+
+    <!-- KONTAK -->
+    <a href="kontak.html">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="6" width="16" height="12" rx="4"/>
+        <path d="M4 8l8 5 8-5"/>
+        </svg>
+        <span>Kontak</span>
+    </a>
+    </nav>
+
+
+    <div class="container">
+        <div class="separator"></div>
+        
+        <div class="profile-container">
+            <div class="profile-card">
+                <img src="IMG_9696.JPG" alt="Profile Picture" class="profile-image">
+                <h5 class="profile-name">Arya Putra</h5>
+                <p class="profile-title">Mahasiswa</p>
+                
+                <div class="profile-bio">
+                </div>
+                <div class="social-links">
+                    <a href="https://www.instagram.com/ryakn21_/" class="social-link">
+                    <img src="instagram.png" alt="instagram" width="30" height="30"></a>
+
+                    <a href="https://www.youtube.com/@rykn21" class="social-link">
+                    <img src="youtube.png" alt="youtube" width="30" height="30"></a>
+
+                    <a href="https://open.spotify.com/user/31fchdhaahll7cwueftuj3knvyr4?si=6fee326521a3430f" class="social-link">
+                    <img src="spotify.png" alt="spotify" width="30" height="30"></a>
+                </div>
+            </div>
+            
+
+            <div class="profile-details">
+                <h3 class="section-title">Tentang Saya</h3>
+                <p class="about-text">
+                    Saya adalah seorang mahasiswa Sistem Informasi yang memiliki ketertarikan
+                    pada dunia teknologi, web design, dan multimedia. 
+                    Saya senang mengeksplorasi desain antarmuka modern, 
+                    mendengarkan musik dengan berbagai genre seperti Rap, Hip Hop, Rock, dan Metalcore,
+                    serta mengisi waktu luang dengan bermain game.
+                </p>
+
+                <h3 class="section-title">Pendidikan</h3>
+                <div class="education-item">
+                    <div class="education-title">Teknik Komputer dan Jaringan (TKJ)</div>
+                    <div class="education-date">Smk Cakra Nusantara | 2021 - 2024</div>
+                </div>
+                <div class="education-item">
+                    <div class="education-title">Sarjana Sistem Informasi (S.SI.)</div>
+                    <div class="education-date">Universitas Pamulang | 2025</div>
+                </div>
+
+                <h3 class="section-title">Hobi Saya</h3>
+                <div class="skills-container">
+                    <span class="skill">Mendengarkan Music (GENRE RAP/HIPHOP/ROCK/METALCORE)</span>
+                    <span class="skill">Bermain Game</span>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+        
+        <div class="separator"></div>
+    </div>
+
+    <script>
+    // AUTO THEME DARI INDEX
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme === 'dark'){
+        document.body.classList.add('dark');
+    }
+    </script>
+
+</body>
+</html>

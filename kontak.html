@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kontak</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins',sans-serif;
+            transition:.25s cubic-bezier(.4,0,.2,1);
+        }
+
+        :root{
+            --bg: linear-gradient(135deg,#f9fafb,#eef2f7);
+            --nav:#ffffff;
+            --card:#ffffff;
+            --text:#1f2933;
+            --muted:#6b7280;
+            --primary:#2563eb;
+            --shadow:rgba(0,0,0,.08);
+        }
+
+        body.dark{
+            --bg: linear-gradient(135deg,#0f172a,#020617);
+            --nav:#020617;
+            --card:#020617;
+            --text:#e5e7eb;
+            --muted:#9ca3af;
+            --primary:#60a5fa;
+            --shadow:rgba(255,255,255,.06);
+        }
+
+        body{
+            background:var(--bg);
+            color:var(--text);
+            line-height:1.6;
+            padding-bottom:90px;
+        }
+
+        .container{
+            max-width:1200px;
+            margin: 40px auto 100px; /* atas & bawah */
+            padding:0 20px;
+        }
+
+        .separator{
+            display: none;
+        }
+
+        /* ===== APPLE STYLE BOTTOM NAV ===== */
+        .bottom-nav{
+            width:100%;
+            background: var(--nav);
+            box-shadow:0 -6px 20px var(--shadow);
+            display:flex;
+            justify-content:space-around;
+            padding:14px 0 10px;
+            z-index:100;
+            border-top-left-radius:18px;
+            border-top-right-radius:18px;
+        }
+
+        .bottom-nav a{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            color:#9ca3af;
+            text-decoration:none;
+            transition:.3s;
+        }
+
+        .bottom-nav a:hover,
+        .bottom-nav a.active{
+            color:#2563eb;
+            transform:translateY(-2px);
+        }
+
+       /* ===== APPLE STYLE FLOATING NAV ===== */
+        .bottom-nav{
+            position:fixed;
+            bottom:18px;
+            left:50%;
+            transform:translateX(-50%);
+            width:94%;
+            max-width:620px;
+            background:rgba(255,255,255,.75);
+            backdrop-filter:blur(18px);
+            border-radius:26px;
+            box-shadow:0 20px 40px rgba(0,0,0,.2);
+            display:flex;
+            justify-content:space-around;
+            padding:12px 6px;
+            z-index:100;
+        }
+
+        body.dark .bottom-nav{
+            background:rgba(2,6,23,.75);
+        }
+
+        .bottom-nav a{
+            flex:1;
+            text-align:center;
+            text-decoration:none;
+            color:var(--muted);
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            padding:10px 0;
+        }
+
+        .bottom-nav svg{
+            width:26px;
+            height:26px;
+            stroke:currentColor;
+            fill:none;
+            stroke-width:1.7;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+            transition:.2s ease;
+        }
+
+        .bottom-nav span{
+            font-size:10.5px;
+            font-weight:500;
+            letter-spacing:.4px;
+        }
+
+        .bottom-nav a.active{
+            color:var(--primary);
+        }
+
+        .bottom-nav a.active svg{
+            stroke-width:2.2;
+            transform:translateY(-2px);
+        }
+
+        /* ===== ICON NIMBUL SAAT DITEKAN ===== */
+        .bottom-nav a:active svg{
+            transform:translateY(-3px) scale(1.15);
+            filter:drop-shadow(0 6px 12px var(--shadow));
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-header{
+            text-align:center;
+            margin-bottom:40px;
+        }
+
+        .contact-title{
+            font-size:2.2rem;
+            color:var(--primary);
+        }
+
+        .contact-subtitle{
+            color:var(--muted);
+            max-width:600px;
+            margin:auto;
+        }
+
+        .contact-container{
+            display:flex;
+            gap:40px;
+            flex-wrap:wrap;
+        }
+
+        .contact-info,
+        .contact-form{
+            flex:1;
+            min-width:300px;
+        }
+
+        .info-card,
+        .form-card{
+            background:var(--card);
+            border-radius:12px;
+            box-shadow:0 10px 25px var(--shadow);
+            padding:30px;
+            margin-bottom:25px;
+        }
+
+        .info-card h3,
+        .form-card h3{
+            color:var(--primary);
+            margin-bottom:20px;
+        }
+
+        .contact-item{
+            display:flex;
+            gap:15px;
+            padding-bottom:15px;
+            margin-bottom:15px;
+            border-bottom:1px solid #e5e7eb;
+        }
+
+        .contact-item:last-child{
+            border:none;
+            margin:0;
+            padding:0;
+        }
+
+        .contact-icon{
+            width:48px;
+            height:48px;
+            background:var(--bg);
+            border-radius:50%;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:20px;
+        }
+
+        /* ===== CONTACT ICON AUTO DARK MODE ===== */
+        .contact-icon img{
+            transition: filter .3s ease, transform .3s ease;
+        }
+
+        /* Saat dark mode → icon jadi putih */
+        body.dark .contact-icon img{
+            filter: invert(1) brightness(1.2);
+        }
+
+        .form-group{
+            margin-bottom:20px;
+        }
+
+        .form-label{
+            display:block;
+            margin-bottom:6px;
+            font-weight:500;
+        }
+
+        .form-control{
+            width:100%;
+            padding:12px;
+            border-radius:6px;
+            border:1px solid #d1d5db;
+        }
+
+        .form-control:focus{
+            border-color:var(--primary);
+            outline:none;
+            box-shadow:0 0 0 3px rgba(37,99,235,.15);
+        }
+
+        textarea{
+            min-height:120px;
+        }
+
+        .btn{
+            width:100%;
+            padding:12px;
+            border:none;
+            border-radius:6px;
+            background:var(--primary);
+            color:white;
+            font-size:1rem;
+            cursor:pointer;
+            transition:.3s;
+        }
+
+        .btn:hover{
+            transform:translateY(-2px);
+            box-shadow:0 6px 18px rgba(37,99,235,.35);
+        }
+
+        @media(max-width:768px){
+            .contact-container{
+                flex-direction:column;
+            }
+        }
+</style>
+</head>
+
+<body>
+
+    <!-- ===== APPLE STYLE NAVIGATION ===== -->
+    <nav class="bottom-nav">
+
+    <!-- HOME -->
+    <a href="index.html">
+        <svg viewBox="0 0 24 24">
+        <path d="M4 11.5L12 5l8 6.5"/>
+        <path d="M6 10.5V19h4v-4h4v4h4v-8.5"/>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <!-- PROFILE -->
+    <a href="profile.html">
+        <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5"/>
+        <path d="M5 20c0-3.8 3.8-6 7-6s7 2.2 7 6"/>
+        </svg>
+        <span>Profile</span>
+    </a>
+
+    <!-- KARYA -->
+    <a href="karya.html">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="7" width="16" height="12" rx="4"/>
+        <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span>Project</span>
+    </a>
+
+    <!-- MEDIA -->
+    <a href="media.html">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="14" rx="4"/>
+        <circle cx="9" cy="10" r="1.8"/>
+        <path d="M20 15l-4-4-5 5"/>
+        </svg>
+        <span>Media</span>
+    </a>
+
+    <!-- KONTAK -->
+    <a href="kontak.html" class="active">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="6" width="16" height="12" rx="4"/>
+        <path d="M4 8l8 5 8-5"/>
+        </svg>
+        <span>Kontak</span>
+    </a>
+    </nav>
+
+        <div class="container">
+        <div class="separator"></div>
+
+        <div class="contact-header">
+        <h2 class="contact-title">Contact</h2>
+        <p class="contact-subtitle">Silakan hubungi saya melalui form atau informasi kontak di bawah.</p>
+        </div>
+
+        <div class="contact-container">
+
+        <div class="contact-info">
+        <div class="info-card">
+        <h3>Informasi Kontak</h3>
+
+        <div class="contact-item">
+        <div class="contact-icon">
+            <img src="email.png" alt="email" width="30" height="30">
+        </div>
+        <div>
+        <strong>Email :</strong>
+        <p>aryap2593@gmail.com</p>
+        </div>
+        </div>
+
+        <div class="contact-item">
+        <div class="contact-icon">
+            <img src="whatsapp.png" alt="whatsapp" width="30" height="30">
+        </div>
+        <div>
+        <strong>WhatsApp :</strong>
+        <p>+62 851 7680 4453</p>
+        </div>
+        </div>
+
+        <div class="contact-item">
+        <div class="contact-icon">
+            <img src="location.png" alt="location" width="30" height="30">
+        </div>
+        <div>
+        <strong>Alamat :</strong>
+        <p>Perum Green Palme Leaf Residence Blok L.15<br>
+        Cileles, Kab.Tangerang, Tangerang, Banten</p>
+        </div>
+        </div>
+
+        <div class="contact-item">
+        <div class="contact-icon">
+            <img src="schedule.png" alt="schedule" width="30" height="30">
+        </div>
+        <div>
+        <strong>Jam Kuliah :</strong>
+        <p>Senin–Jumat: 07.30<br>Kamis–Minggu: Libur</p>
+        </div>
+        </div>
+
+        </div>
+        </div>
+
+        <div class="contact-form">
+        <div class="form-card">
+        <h3>Kirim Pesan</h3>
+
+        <form id="contactForm">
+        <div class="form-group">
+        <label class="form-label">Nama</label>
+        <input type="text" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+        <label class="form-label">Email</label>
+        <input type="email" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+        <label class="form-label">Subjek</label>
+        <input type="text" class="form-control" required>
+        </div>
+
+        <div class="form-group">
+        <label class="form-label">Pesan</label>
+        <textarea class="form-control" required></textarea>
+        </div>
+
+        <button class="btn">Kirim Pesan</button>
+        </form>
+        </div>
+        </div>
+
+        </div>
+        </div>
+
+        <script>
+        document.getElementById('contactForm').addEventListener('submit',function(e){
+        e.preventDefault();
+        alert('Pesan berhasil dikirim!');
+        this.reset();
+        });
+
+        if(localStorage.getItem('theme')==='dark'){
+        document.body.classList.add('dark');
+        }
+        </script>
+
+</body>
+</html>

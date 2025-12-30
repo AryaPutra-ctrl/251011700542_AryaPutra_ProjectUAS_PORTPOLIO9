@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark">
+  <title>RyaaWeb</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+      :root{
+        --bg: linear-gradient(135deg,#f9fafb,#eef2f7);
+        --card:#ffffff;
+        --text:#1f2933;
+        --muted:#6b7280;
+        --primary:#2563eb;
+        --shadow:rgba(0,0,0,.08);
+        }
+
+        body.dark{
+        --bg: linear-gradient(135deg,#0f172a,#020617);
+        --card:#020617;
+        --text:#e5e7eb;
+        --muted:#9ca3af;
+        --primary:#60a5fa;
+        --shadow:rgba(255,255,255,.06);
+        }
+
+      *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:'Poppins',sans-serif;
+        transition:.25s cubic-bezier(.4,0,.2,1);
+      }
+
+      body{
+        background:var(--bg);
+        color:var(--text);
+        padding-bottom:170px;
+      }
+
+      /* ===== HEADER ===== */
+      header{
+        padding:25px 60px;
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+      }
+
+      .logo{
+        font-size:26px;
+        font-weight:600;
+        display:flex;
+        align-items:center;
+      }
+
+      /* Dark mode → logo jadi terang (kalau logo hitam) */
+      body.dark .logo img{
+        filter: invert(1) brightness(1.2);
+      }
+
+      .color{color:var(--primary)}
+
+      .header-right{
+        display:flex;
+        align-items:center;
+        gap:16px;
+      }
+
+      /* ===== TOGGLE ===== */
+      .toggle{
+        width:42px;
+        height:42px;
+        background:var(--card);
+        border-radius:50%;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        cursor:pointer;
+        box-shadow:0 8px 20px rgba(0,0,0,.2);
+      }
+
+      .toggle svg{
+        width:22px;
+        height:22px;
+        stroke:currentColor;
+        fill:none;
+        stroke-width:1.8;
+      }
+
+      /* ===== HERO ===== */
+      .hero{
+        height:75vh;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        animation: heroScale .8s ease;
+      }
+
+      .hero h1{
+        font-size:42px;
+        margin-bottom:20px;
+        opacity: 0;
+        transform: translateY(25px);
+        animation: heroFade 0.9s ease forwards;
+        background: linear-gradient(90deg, var(--primary), #9333ea);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero p{
+        color:var(--muted);
+        margin-bottom:35px;
+        animation-delay: .2s;
+        opacity: 0;
+        transform: translateY(25px);
+        animation: heroFade 0.9s ease forwards;
+      }
+
+      /* ===== PREMIUM BUTTON ===== */
+      .btn{
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 14px 38px;
+        background: linear-gradient(135deg, var(--primary), #4f46e5);
+        color: #fff;
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(37,99,235,.35);
+      }
+
+      /* SHINE EFFECT */
+      .btn::before{
+        content:"";
+        position:absolute;
+        inset:0;
+        background: linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);
+        transform: translateX(-120%);
+      }
+
+      .btn:hover::before{
+        transform: translateX(120%);
+        transition: .6s ease;
+      }
+
+      /* HOVER */
+      .btn:hover{
+        transform: translateY(-2px);
+        box-shadow: 0 16px 40px rgba(37,99,235,.45);
+      }
+
+      /* CLICK */
+      .btn:active{
+        transform: scale(.96);
+      }
+
+
+      @keyframes heroFade{
+      to{
+          opacity: 1;
+          transform: translateY(0);
+      }
+    }
+      @keyframes heroScale{
+      from{
+          opacity:0;
+          transform: scale(.96);
+      }
+      to{
+          opacity:1;
+          transform: scale(1);
+      }
+    }
+
+     /* ===== APPLE STYLE BOTTOM NAV ===== */
+        .bottom-nav{
+            background: var(--nav);
+            box-shadow:0 -6px 20px var(--shadow);
+            display:flex;
+            justify-content:space-around;
+            padding:14px 0 10px;
+            z-index:100;
+            border-top-left-radius:18px;
+            border-top-right-radius:18px;
+        }
+
+        .bottom-nav a{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            color:#9ca3af;
+            text-decoration:none;
+            transition:.3s;
+        }
+
+        .bottom-nav a:hover,
+        .bottom-nav a.active{
+            color:#2563eb;
+            transform:translateY(-2px);
+        }
+
+       /* ===== APPLE STYLE FLOATING NAV ===== */
+        .bottom-nav{
+            position:fixed;
+            bottom:18px;
+            left:50%;
+            transform:translateX(-50%);
+            width:94%;
+            max-width:620px;
+            background:rgba(255,255,255,.75);
+            backdrop-filter:blur(18px);
+            border-radius:26px;
+            box-shadow:0 20px 40px rgba(0,0,0,.2);
+            display:flex;
+            justify-content:space-around;
+            padding:12px 6px;
+            z-index:100;
+        }
+
+        body.dark .bottom-nav{
+            background:rgba(2,6,23,.75);
+        }
+
+        .bottom-nav a{
+            flex:1;
+            text-align:center;
+            text-decoration:none;
+            color:var(--muted);
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            padding:10px 0;
+        }
+
+        .bottom-nav svg{
+            width:26px;
+            height:26px;
+            stroke:currentColor;
+            fill:none;
+            stroke-width:1.7;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+            transition:.2s ease;
+        }
+
+        .bottom-nav span{
+            font-size:10.5px;
+            font-weight:500;
+            letter-spacing:.4px;
+        }
+
+        .bottom-nav a.active{
+            color:var(--primary);
+        }
+
+        .bottom-nav a.active svg{
+            stroke-width:2.2;
+            transform:translateY(-2px);
+        }
+
+        /* ===== ICON NIMBUL SAAT DITEKAN ===== */
+        .bottom-nav a:active svg{
+            transform:translateY(-3px) scale(1.15);
+            filter:drop-shadow(0 6px 12px var(--shadow));
+        }
+
+
+        /* ===== BOUNCE DOWN ANIMATION ===== */
+        @keyframes bounceDown {
+          0%, 100% {
+            transform: translateY(0);
+          }
+          50% {
+            transform: translateY(8px);
+          }
+        }
+
+        /* khusus tombol click here */
+        .btn.bounce {
+          animation: bounceDown 1.6s ease-in-out infinite;
+        }
+
+        /* pause animasi saat hover */
+        .btn.bounce:hover {
+          animation-play-state: paused;
+        }
+
+        
+  </style>
+</head>
+<body>
+
+  <header>
+          <div class="logo"><span class="color">RyaaWeb</span></div>
+
+            <div class="toggle" id="toggle">
+              <svg id="icon-moon" viewBox="0 0 24 24">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>
+              </svg>
+              <svg id="icon-sun" viewBox="0 0 24 24" style="display:none">
+                <circle cx="12" cy="12" r="4"/>
+                <path d="M12 2v2M12 20v2M2 12h2M20 12h2"/>
+              </svg>
+            </div>
+          </div>
+      </header>
+
+
+        <section class="hero">
+          <div>
+            <h1>SELAMAT DATANG DIWEBSITE KU</h1>
+            <p style="margin-bottom:20px;">
+            MARI KITA LIHAT APA SAJA ISI DI DALAM WEBSITE INI 😊
+          </p>
+
+          <a href="#" class="btn bounce">
+            <svg viewBox="0 0 24 24" width="18" height="18">
+              <path d="M12 5v14M5 13l7 6 7-6"
+                fill="none"
+                stroke="white"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </section>
+
+        <!-- ===== APPLE STYLE NAVIGATION ===== -->
+      <nav class="bottom-nav">
+
+      <!-- HOME -->
+      <a href="index.html" class="active">
+          <svg viewBox="0 0 24 24">
+          <path d="M4 11.5L12 5l8 6.5"/>
+          <path d="M6 10.5V19h4v-4h4v4h4v-8.5"/>
+          </svg>
+          <span>Home</span>
+      </a>
+
+      <!-- PROFILE -->
+      <a href="profile.html">
+          <svg viewBox="0 0 24 24">
+          <circle cx="12" cy="8" r="3.5"/>
+          <path d="M5 20c0-3.8 3.8-6 7-6s7 2.2 7 6"/>
+          </svg>
+          <span>Profile</span>
+      </a>
+
+      <!-- KARYA -->
+      <a href="karya.html">
+          <svg viewBox="0 0 24 24">
+          <rect x="4" y="7" width="16" height="12" rx="4"/>
+          <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span>Project</span>
+      </a>
+
+      <!-- MEDIA -->
+      <a href="media.html">
+          <svg viewBox="0 0 24 24">
+          <rect x="4" y="5" width="16" height="14" rx="4"/>
+          <circle cx="9" cy="10" r="1.8"/>
+          <path d="M20 15l-4-4-5 5"/>
+          </svg>
+          <span>Media</span>
+      </a>
+
+      <!-- KONTAK -->
+      <a href="kontak.html">
+          <svg viewBox="0 0 24 24">
+          <rect x="4" y="6" width="16" height="12" rx="4"/>
+          <path d="M4 8l8 5 8-5"/>
+          </svg>
+          <span>Kontak</span>
+      </a>
+      </nav>
+
+    <script>
+      const body = document.body;
+      const toggle = document.getElementById('toggle');
+      const sun = document.getElementById('icon-sun');
+      const moon = document.getElementById('icon-moon');
+
+      const audio = document.getElementById('audio');
+      const musicBox = document.getElementById('musicBox');
+      const musicIcon = document.getElementById('musicIcon');
+
+      function setTheme(dark){
+        body.classList.toggle('dark', dark);
+        sun.style.display = dark ? 'block' : 'none';
+        moon.style.display = dark ? 'none' : 'block';
+        localStorage.setItem('theme', dark ? 'dark' : 'light');
+      }
+
+      setTheme(localStorage.getItem('theme') === 'dark');
+
+      toggle.onclick = () => setTheme(!body.classList.contains('dark'));
+
+    </script>
+
+</body>
+</html>

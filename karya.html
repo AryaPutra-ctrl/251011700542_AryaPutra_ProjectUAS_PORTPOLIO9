@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karya</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins',sans-serif;
+            transition:.25s cubic-bezier(.4,0,.2,1);
+        }
+        
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        :root{
+        --bg: linear-gradient(135deg,#f9fafb,#eef2f7);
+        --card:#ffffff;
+        --text:#1f2933;
+        --muted:#6b7280;
+        --primary:#2563eb;
+        --shadow:rgba(0,0,0,.08);
+        }
+
+        body.dark{
+        --bg: linear-gradient(135deg,#0f172a,#020617);
+        --card:#020617;
+        --text:#e5e7eb;
+        --muted:#9ca3af;
+        --primary:#60a5fa;
+        --shadow:rgba(255,255,255,.06);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 40px auto 100px; /* atas & bawah */
+            padding: 0 20px;
+            padding-bottom: 100px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        /* ===== APPLE STYLE BOTTOM NAV ===== */
+        .bottom-nav{
+            width:100%;
+            background: var(--nav);
+            box-shadow:0 -6px 20px var(--shadow);
+            display:flex;
+            justify-content:space-around;
+            padding:14px 0 10px;
+            z-index:100;
+            border-top-left-radius:18px;
+            border-top-right-radius:18px;
+        }
+
+        .bottom-nav a{
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            color:#9ca3af;
+            text-decoration:none;
+            transition:.3s;
+        }
+
+        .bottom-nav a:hover,
+        .bottom-nav a.active{
+            color:#2563eb;
+            transform:translateY(-2px);
+        }
+
+       /* ===== APPLE STYLE FLOATING NAV ===== */
+        .bottom-nav{
+            position:fixed;
+            bottom:18px;
+            left:50%;
+            transform:translateX(-50%);
+            width:94%;
+            max-width:620px;
+            background:rgba(255,255,255,.75);
+            backdrop-filter:blur(18px);
+            border-radius:26px;
+            box-shadow:0 20px 40px rgba(0,0,0,.2);
+            display:flex;
+            justify-content:space-around;
+            padding:12px 6px;
+            z-index:100;
+        }
+
+        body.dark .bottom-nav{
+            background:rgba(2,6,23,.75);
+        }
+
+        .bottom-nav a{
+            flex:1;
+            text-align:center;
+            text-decoration:none;
+            color:var(--muted);
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            gap:6px;
+            padding:10px 0;
+        }
+
+        .bottom-nav svg{
+            width:26px;
+            height:26px;
+            stroke:currentColor;
+            fill:none;
+            stroke-width:1.7;
+            stroke-linecap:round;
+            stroke-linejoin:round;
+            transition:.2s ease;
+        }
+
+        .bottom-nav span{
+            font-size:10.5px;
+            font-weight:500;
+            letter-spacing:.4px;
+        }
+
+        .bottom-nav a.active{
+            color:var(--primary);
+        }
+
+        .bottom-nav a.active svg{
+            stroke-width:2.2;
+            transform:translateY(-2px);
+        }
+
+        /* ===== ICON NIMBUL SAAT DITEKAN ===== */
+        .bottom-nav a:active svg{
+            transform:translateY(-3px) scale(1.15);
+            filter:drop-shadow(0 6px 12px var(--shadow));
+        }
+
+        .separator {
+            display: none;
+        }
+        
+        .karya-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .karya-title {
+            font-size: 2.2rem;
+            color: #2575fc;
+            margin-bottom: 15px;
+        }
+        
+        .karya-subtitle {
+            font-size: 1.1rem;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .filter-btn:hover, .filter-btn.active {
+            background: #2575fc;
+            color: white;
+            border-color: #2575fc;
+        }
+        
+        .karya-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .karya-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px var(--shadow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: var(--card);
+        }
+        
+        .karya-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .karya-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .karya-item:hover .karya-img {
+            transform: scale(1.05);
+        }
+        
+        .karya-info {
+            padding: 20px;
+        }
+        
+        .karya-item-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        .karya-item-desc {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .karya-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        
+        .karya-tag {
+            background: rgba(37,117,252,.12);
+            color: #2575fc;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            color: #2575fc;
+            text-align: center;
+            margin-bottom: 30px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: #2575fc;
+        }
+        
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .lightbox.active {
+            display: flex;
+        }
+        
+        .lightbox-img {
+            max-width: 90%;
+            max-height: 80%;
+            object-fit: contain;
+            border-radius: 5px;
+        }
+        
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+        
+        .lightbox-caption {
+            color: white;
+            margin-top: 20px;
+            font-size: 1.2rem;
+            text-align: center;
+            max-width: 600px;
+            padding: 0 20px;
+        }
+        
+        .website-link {
+            color: #3498db;
+            text-decoration: none;
+        }
+        
+        .website-link:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2.2rem;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .nav-menu a {
+                text-align: center;
+                border-bottom: 1px solid #eee;
+            }
+            
+            .karya-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+            
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body> 
+
+    <!-- ===== APPLE STYLE NAVIGATION ===== -->
+    <nav class="bottom-nav">
+
+    <!-- HOME -->
+    <a href="index.html">
+        <svg viewBox="0 0 24 24">
+        <path d="M4 11.5L12 5l8 6.5"/>
+        <path d="M6 10.5V19h4v-4h4v4h4v-8.5"/>
+        </svg>
+        <span>Home</span>
+    </a>
+
+    <!-- PROFILE -->
+    <a href="profile.html">
+        <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="8" r="3.5"/>
+        <path d="M5 20c0-3.8 3.8-6 7-6s7 2.2 7 6"/>
+        </svg>
+        <span>Profile</span>
+    </a>
+
+    <!-- KARYA -->
+    <a href="karya.html" class="active">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="7" width="16" height="12" rx="4"/>
+        <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+        </svg>
+        <span>Project</span>
+    </a>
+
+    <!-- MEDIA -->
+    <a href="media.html">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="5" width="16" height="14" rx="4"/>
+        <circle cx="9" cy="10" r="1.8"/>
+        <path d="M20 15l-4-4-5 5"/>
+        </svg>
+        <span>Media</span>
+    </a>
+
+    <!-- KONTAK -->
+    <a href="kontak.html">
+        <svg viewBox="0 0 24 24">
+        <rect x="4" y="6" width="16" height="12" rx="4"/>
+        <path d="M4 8l8 5 8-5"/>
+        </svg>
+        <span>Kontak</span>
+    </a>
+    </nav>
+
+
+    <div class="container">
+        <div class="separator"></div>
+        
+        <div class="karya-header">
+            <h2 class="karya-title">Karya & Project</h2>
+            <p class="karya-subtitle">Kumpulan karya dan projek yang telah saya kerjakan.</p>
+        </div>
+        
+        <div class="filter-buttons">
+            <button class="filter-btn" data-filter="all">Semua</button>
+            <button class="filter-btn active" data-filter="web">Project</button>
+            <button class="filter-btn" data-filter="design">Coming Soon</button>
+            <button class="filter-btn" data-filter="mobile">Coming Soon</button>
+            <button class="filter-btn" data-filter="other">Coming Soon</button>
+        </div>
+        
+        <div class="karya-grid">
+            <div class="karya-item" data-category="web">
+                <img src="Screenshot 2025-12-15 220513.png" alt="Website E-commerce" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Latihan & Tugas Pertemuan Ke-19</h3>
+                    <p class="karya-item-desc">Function dan Array dengan JavaScript</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">HTML/CSS</span>
+                        <span class="karya-tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+
+              <div class="karya-item" data-category="web">
+                <img src="Screenshot 2025-12-14 110621.png" alt="Website E-commerce" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Tugas Pertemuan Ke-17</h3>
+                    <p class="karya-item-desc">Membuat Penggunaan Variabel dan Operator JavaScript dengan Html (Menghitung Total Belanja)</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">HTML/CSS</span>
+                        <span class="karya-tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="karya-item" data-category="web">
+                <img src="Screenshot 2025-12-27 061818.png" alt="Website E-commerce" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Tugas Pertemuan Ke-16</h3>
+                    <p class="karya-item-desc">Dialog Box dan Alert</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">HTML</span>
+                        <span class="karya-tag">JavaScript</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="karya-item" data-category="design">
+                <img src="coming-soon-text-information-sign-600nw-2488075035.jpg" alt="UI Design" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Coming Soon</h3>
+                    <p class="karya-item-desc">Coming Soon</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="karya-item" data-category="design">
+                <img src="coming-soon-text-information-sign-600nw-2488075035.jpg" alt="UI Design" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Coming Soon</h3>
+                    <p class="karya-item-desc">Coming Soon</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="karya-item" data-category="design">
+                <img src="coming-soon-text-information-sign-600nw-2488075035.jpg" alt="UI Design" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Coming Soon</h3>
+                    <p class="karya-item-desc">Coming Soon</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="karya-item" data-category="mobile">
+                <img src="coming-soon-text-information-sign-600nw-2488075035.jpg" alt="UI Design" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Coming Soon</h3>
+                    <p class="karya-item-desc">Coming Soon</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="karya-item" data-category="mobile">
+                <img src="coming-soon-text-information-sign-600nw-2488075035.jpg" alt="UI Design" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Coming Soon</h3>
+                    <p class="karya-item-desc">Coming Soon</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="karya-item" data-category="other">
+                <img src="coming-soon-text-information-sign-600nw-2488075035.jpg" alt="UI Design" class="karya-img">
+                <div class="karya-info">
+                    <h3 class="karya-item-title">Coming Soon</h3>
+                    <p class="karya-item-desc">Coming Soon</p>
+                    <div class="karya-tags">
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                        <span class="karya-tag">.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="separator"></div>
+    </div>
+    
+    <div class="lightbox" id="lightbox">
+        <button class="lightbox-close" id="lightbox-close">&times;</button>
+        <img src="" alt="" class="lightbox-img" id="lightbox-img">
+        <div class="lightbox-caption" id="lightbox-caption"></div>
+    </div>
+    
+    <script>
+        // Filter Karya
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const karyaItems = document.querySelectorAll('.karya-item');
+
+        function applyFilter(filterValue) {
+            karyaItems.forEach(item => {
+                if (filterValue === 'all' || item.dataset.category === filterValue) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+
+                const filterValue = button.dataset.filter;
+                applyFilter(filterValue);
+            });
+        });
+
+        /* ===== AUTO FILTER KE PROJECT SAAT LOAD ===== */
+        window.addEventListener('DOMContentLoaded', () => {
+            applyFilter('web'); // langsung fokus ke project
+        });
+        
+        
+        // Lightbox functionality
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightbox-img');
+        const lightboxCaption = document.getElementById('lightbox-caption');
+        const lightboxClose = document.getElementById('lightbox-close');
+        
+        karyaItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('.karya-img');
+                const title = item.querySelector('.karya-item-title').textContent;
+                
+                lightboxImg.src = img.src;
+                lightboxCaption.textContent = title;
+                lightbox.classList.add('active');
+            });
+        });
+        
+        lightboxClose.addEventListener('click', () => {
+            lightbox.classList.remove('active');
+        });
+        
+        lightbox.addEventListener('click', (e) => {
+            if (e.target === lightbox) {
+                lightbox.classList.remove('active');
+            }
+        });
+
+
+        // AUTO THEME DARI INDEX
+        const savedTheme = localStorage.getItem('theme');
+        if(savedTheme === 'dark'){
+        document.body.classList.add('dark');
+    }
+    </script>
+    </script>
+</body>
+</html>
